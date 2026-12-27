@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { SITE, absoluteUrl, withBase } from '../../lib/site';
+import { absoluteUrl, withBase } from '../../lib/site';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -40,19 +40,19 @@ const work = {
   image={project.data.cover ?? '/og.png'}
   schema={[crumbs, work]}
 >
-  <article class="wrap section" style="border:0;padding-top:2.4rem">
+  <article class="wrap page-hero">
     <p class="kicker"><a href={withBase('/projects/')}>Projects</a> · {project.data.category}</p>
     <h1>{project.data.title}</h1>
     <p class="lede">{project.data.tagline}</p>
     <div class="chip-row" style="margin-bottom:1.2rem">
       {project.data.stack.map((item) => <span class="chip">{item}</span>)}
     </div>
-    <div class="hero-actions" style="margin-bottom:1.4rem">
+    <div class="hero-actions">
       {project.data.demo && <a class="btn btn-primary" href={project.data.demo}>Live site</a>}
       {project.data.repo && <a class="btn" href={project.data.repo}>Source code</a>}
     </div>
     {project.data.cover && (
-      <div class="thumb" style="aspect-ratio:auto;margin-bottom:1.4rem">
+      <div class="detail-cover">
         <img src={withBase(project.data.cover)} alt={project.data.coverAlt ?? project.data.title} width="1200" height="675" />
       </div>
     )}
@@ -66,6 +66,6 @@ const work = {
     <div class="prose">
       <Content />
     </div>
-    <p style="margin-top:2rem"><a href={withBase('/projects/')}>← All projects</a></p>
+    <p style="margin:2rem 0 3rem"><a href={withBase('/projects/')}>← All projects</a></p>
   </article>
 </Base>

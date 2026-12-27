@@ -21,12 +21,17 @@ function current(match: string) {
       <span class="brand-mark" aria-hidden="true">AA</span>
       <span>{SITE.name}</span>
     </a>
-    <nav class="nav" aria-label="Primary">
-      {links.map((link) => (
-        <a href={link.href} aria-current={current(link.match)} data-astro-prefetch>{link.label}</a>
-      ))}
-      <a href={withBase('/resume.pdf')} data-astro-prefetch="false">Resume</a>
+    <div class="header-tools">
+      <details class="nav-panel">
+        <summary class="menu-btn">Menu</summary>
+        <nav class="nav" aria-label="Primary">
+          {links.map((link) => (
+            <a href={link.href} aria-current={current(link.match)} data-astro-prefetch>{link.label}</a>
+          ))}
+          <a href={withBase('/resume.pdf')} data-astro-prefetch="false">Resume</a>
+        </nav>
+      </details>
       <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to light theme">Light</button>
-    </nav>
+    </div>
   </div>
 </header>

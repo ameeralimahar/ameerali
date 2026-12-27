@@ -11,10 +11,12 @@ const posts = (await getCollection('posts')).sort((a, b) => b.data.date.valueOf(
   description="Technical notes by Ameer Ali on HTML platform features and an OpenCV OMR grading pipeline."
   path="/posts/"
 >
-  <section class="wrap section" style="border:0;padding-top:2.4rem">
+  <section class="wrap page-hero">
     <p class="kicker">Writing</p>
     <h1>Posts</h1>
     <p class="lede">Two technical notes, kept from the previous site and edited for clarity.</p>
+  </section>
+  <section class="wrap section" style="padding-top:0">
     <div class="grid-2">
       {posts.map((post) => (
         <a class="card reveal" href={withBase(`/posts/${post.id}/`)}>

@@ -11,10 +11,12 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
   description="Production portals, AWS release work, PagiTools, and earlier software projects by Ameer Ali."
   path="/projects/"
 >
-  <section class="wrap section" style="border:0;padding-top:2.4rem">
+  <section class="wrap page-hero">
     <p class="kicker">Portfolio</p>
     <h1>Projects</h1>
     <p class="lede">Production STS systems and release engineering first, then public tools and earlier software work.</p>
+  </section>
+  <section class="wrap section" style="padding-top:0">
     <div class="card-grid">
       {projects.map((project) => (
         <a class="card reveal" href={withBase(`/projects/${project.id}/`)}>
@@ -26,7 +28,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
           <span class="chip">{project.data.category}</span>
           <h2>{project.data.title}</h2>
           <p class="grow">{project.data.tagline}</p>
-          <span class="muted">Read project →</span>
+          <span class="card-link">Read project →</span>
         </a>
       ))}
     </div>

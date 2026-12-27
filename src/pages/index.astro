@@ -1,8 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import HeroVisual from '../components/HeroVisual.astro';
 import { SITE, withBase } from '../lib/site';
-import { achievements, experience, leadership, skills, summary } from '../data/profile';
+import { achievements, experience, leadership, skills } from '../data/profile';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const featured = projects.filter((p) => p.data.featured).slice(0, 6);
@@ -11,26 +12,19 @@ const posts = (await getCollection('posts')).sort((a, b) => b.data.date.valueOf(
 
 <Base title={SITE.title} description={SITE.description} path="/">
   <section class="wrap hero">
-    <div>
-      <p class="kicker">{SITE.location} · {SITE.availability}</p>
-      <h1>DevOps and cloud systems that ship with a rollback path.</h1>
-      <p class="lede">{summary}</p>
+    <div class="hero-copy">
+      <p class="kicker">{SITE.headline} · {SITE.location}</p>
+      <h1>I build the release path, then keep production standing.</h1>
+      <p class="lede">
+        I’m a DevOps and cloud engineer at SIBA Testing Services. I replaced manual deploys across five portals with AWS CodePipeline and GitHub Actions, and I harden the Windows/IIS and S3/CloudFront systems those portals run on.
+      </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href={withBase('/projects/')}>View projects</a>
         <a class="btn" href={withBase('/resume.pdf')}>Download resume</a>
         <a class="btn" href={`mailto:${SITE.email}`}>Email</a>
       </div>
     </div>
-    <aside class="pipeline" aria-label="Release pipeline motif">
-      <p class="pipeline-label">release.yml · staging → scan → approve → prod</p>
-      <div class="pipe-track">
-        <div class="pipe-step"><div class="pipe-dot"></div><strong>Build</strong><span>CodeBuild</span></div>
-        <div class="pipe-step"><div class="pipe-dot"></div><strong>Stage</strong><span>health check</span></div>
-        <div class="pipe-step"><div class="pipe-dot"></div><strong>Scan</strong><span>Trivy · ZAP</span></div>
-        <div class="pipe-step"><div class="pipe-dot"></div><strong>Approve</strong><span>manual gate</span></div>
-        <div class="pipe-step"><div class="pipe-dot"></div><strong>Deploy</strong><span>rollback ready</span></div>
-      </div>
-    </aside>
+    <HeroVisual />
   </section>
 
   <section class="section">
@@ -53,7 +47,7 @@ const posts = (await getCollection('posts')).sort((a, b) => b.data.date.valueOf(
             <span class="chip">{project.data.category}</span>
             <h3>{project.data.title}</h3>
             <p class="grow">{project.data.tagline}</p>
-            <span class="muted">Read project →</span>
+            <span class="card-link">Read project →</span>
           </a>
         ))}
       </div>
@@ -101,7 +95,7 @@ const posts = (await getCollection('posts')).sort((a, b) => b.data.date.valueOf(
     <div class="wrap">
       <p class="kicker">Skills</p>
       <h2>Tools used on the job</h2>
-      <div class="grid-2">
+      <div class="skill-grid">
         {skills.map((group) => (
           <div class="skill-block reveal">
             <h3>{group.group}</h3>
@@ -165,7 +159,7 @@ const posts = (await getCollection('posts')).sort((a, b) => b.data.date.valueOf(
     <div class="wrap">
       <p class="kicker">Contact</p>
       <h2>Open to DevOps, Cloud, and SRE roles</h2>
-      <div class="contact-box">
+      <div class="contact-panel">
         <p class="lede">Email is the fastest way to reach me. There is no contact form and no server on this site.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href={`mailto:${SITE.email}`}>Write to {SITE.email}</a>

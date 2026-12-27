@@ -9,16 +9,18 @@ import { achievements, certifications } from '../data/profile';
   description="Certifications, scholarships, and academic achievements for Ameer Ali."
   path="/certifications/"
 >
-  <section class="wrap section" style="border:0;padding-top:2.4rem">
+  <section class="wrap page-hero">
     <p class="kicker">Credentials</p>
     <h1>Certifications</h1>
     <p class="lede">Course certificates from Scrimba, Coursera, and Google. Verify links are included where the credential page is still available.</p>
+  </section>
+  <section class="wrap section" style="padding-top:0">
     <div class="grid-2">
       {certifications.map((cert) => (
         <article class="card reveal">
           <div class="cert">
             {cert.image ? (
-              <img src={withBase(cert.image)} alt="" width="56" height="56" />
+              <img src={withBase(cert.image)} alt="" width="64" height="64" />
             ) : (
               <div class="placeholder" aria-hidden="true">✓</div>
             )}

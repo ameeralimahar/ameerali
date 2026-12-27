@@ -1,0 +1,25 @@
+---
+---
+
+<figure class="console" aria-label="Animated deployment console showing a staged release">
+  <div class="console-glow" aria-hidden="true"></div>
+  <div class="console-chrome">
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    <p>sts-release · production</p>
+    <span class="live"><i></i> live</span>
+  </div>
+  <div class="console-progress" aria-hidden="true"><span></span></div>
+  <ol class="console-log">
+    <li style="--i:0"><span>01</span> assume role via GitHub OIDC</li>
+    <li style="--i:1"><span>02</span> build frontend and payment APIs</li>
+    <li style="--i:2"><span>03</span> trivy · gitleaks · zap</li>
+    <li style="--i:3"><span>04</span> staging health check</li>
+    <li style="--i:4"><span>05</span> waiting for manual approval</li>
+    <li class="ok" style="--i:5"><span>06</span> deploy · rollback snapshot kept<b class="caret"></b></li>
+  </ol>
+  <div class="console-meta">
+    <div><small>frontend</small><strong>S3 + CloudFront</strong></div>
+    <div><small>runtime</small><strong>Windows / IIS</strong></div>
+    <div><small>guard</small><strong>WAF · CloudWatch</strong></div>
+  </div>
+</figure>

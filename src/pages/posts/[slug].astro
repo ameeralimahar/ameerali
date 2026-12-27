@@ -41,7 +41,7 @@ const article = {
   schema={[crumbs, article]}
 >
   <article class="wrap page-hero">
-    <p class="kicker"><a href={withBase('/posts/')}>Writing</a></p>
+    <p class="section-kicker"><a href={withBase('/posts/')}>Writing</a></p>
     <h1>{post.data.title}</h1>
     <p class="muted">{post.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
     <p class="lede">{post.data.description}</p>

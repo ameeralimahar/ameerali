@@ -10,25 +10,23 @@ import { achievements, certifications } from '../data/profile';
   path="/certifications/"
 >
   <section class="wrap page-hero">
-    <p class="kicker">Credentials</p>
+    <p class="section-kicker">Credentials</p>
     <h1>Certifications</h1>
     <p class="lede">Course certificates from Scrimba, Coursera, and Google. Verify links are included where the credential page is still available.</p>
   </section>
   <section class="wrap section" style="padding-top:0">
-    <div class="grid-2">
+    <div class="cred-grid">
       {certifications.map((cert) => (
-        <article class="card reveal">
-          <div class="cert">
-            {cert.image ? (
-              <img src={withBase(cert.image)} alt="" width="64" height="64" />
-            ) : (
-              <div class="placeholder" aria-hidden="true">✓</div>
-            )}
-            <div>
-              <h2>{cert.title}</h2>
-              <p class="muted">{cert.issuer}</p>
-              {cert.url && <a href={cert.url}>Verify credential</a>}
-            </div>
+        <article class="cred reveal">
+          {cert.image ? (
+            <img src={withBase(cert.image)} alt="" width="56" height="56" />
+          ) : (
+            <div class="placeholder" aria-hidden="true">✓</div>
+          )}
+          <div>
+            <h3>{cert.title}</h3>
+            <p class="muted">{cert.issuer}</p>
+            {cert.url && <a href={cert.url}>Verify credential</a>}
           </div>
         </article>
       ))}
@@ -37,11 +35,11 @@ import { achievements, certifications } from '../data/profile';
 
   <section class="section">
     <div class="wrap">
-      <p class="kicker">Milestones</p>
+      <p class="section-kicker">Milestones</p>
       <h2>Achievements</h2>
-      <div class="grid-2">
+      <div class="plain-grid">
         {achievements.map((item) => (
-          <article class="card reveal">
+          <article class="plain reveal">
             <p class="muted">{item.date}</p>
             <h3>{item.title}</h3>
             <p>{item.detail}</p>

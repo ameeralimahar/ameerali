@@ -1,5 +1,5 @@
 ---
-import { SITE, withBase } from '../lib/site';
+import { SITE } from '../lib/site';
 ---
 
 <footer class="site-footer">
@@ -7,12 +7,8 @@ import { SITE, withBase } from '../lib/site';
     <p>© {new Date().getFullYear()} {SITE.name}. {SITE.location}.</p>
     <p>
       <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-      ·
       <a href={SITE.github}>GitHub</a>
-      ·
       <a href={SITE.linkedin}>LinkedIn</a>
-      ·
-      <a href={withBase('/llms.txt')}>llms.txt</a>
     </p>
   </div>
 </footer>

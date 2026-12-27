@@ -1,0 +1,227 @@
+---
+interface Props {
+  title: string;
+  category: string;
+  slug: string;
+  cover?: string;
+  coverAlt?: string;
+  eager?: boolean;
+}
+
+const { slug, cover, coverAlt, eager = false } = Astro.props;
+
+const motifs: Record<string, string> = {
+  'aws-ses-email-system': 'mail',
+  'document-download-portal': 'docs',
+  'sms-communication-portal': 'sms',
+  'hostelerz': 'hostel',
+  'exam-result-analyzer': 'chart',
+  'nexo-vexo-typing-master': 'keys',
+  'book-recommendation-system': 'books',
+  'uni-select': 'campus',
+  'robbers-mewen': 'venture',
+};
+
+const motif = motifs[slug] ?? 'grid';
+const photo = slug === 'gym-app';
+const uid = slug.replace(/[^a-z0-9-]/g, '');
+---
+
+<div class:list={['media', cover ? 'has-shot' : 'has-art', photo && 'has-photo']}>
+  {cover ? (
+    <img
+      src={cover}
+      alt={coverAlt ?? ''}
+      width="960"
+      height="600"
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+  ) : (
+    <div class="cover-art" data-motif={motif} aria-hidden="true">
+      <svg viewBox="0 18 640 320" role="presentation">
+        <defs>
+          <linearGradient id={`wash-${uid}`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="var(--art-wash-a)"></stop>
+            <stop offset="1" stop-color="var(--art-wash-b)"></stop>
+          </linearGradient>
+          <radialGradient id={`glow-${uid}`} cx="78%" cy="18%" r="55%">
+            <stop offset="0" stop-color="var(--art-glow)" stop-opacity="0.9"></stop>
+            <stop offset="1" stop-color="var(--art-glow)" stop-opacity="0"></stop>
+          </radialGradient>
+          <linearGradient id={`pane-${uid}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="var(--art-panel)"></stop>
+            <stop offset="1" stop-color="var(--art-panel-2)"></stop>
+          </linearGradient>
+        </defs>
+        <rect width="640" height="360" fill={`url(#wash-${uid})`}></rect>
+        <rect width="640" height="360" fill={`url(#glow-${uid})`}></rect>
+        <g class="art-grid">
+          <path d="M0 72h640M0 144h640M0 216h640M0 288h640M80 0v360M160 0v360M240 0v360M320 0v360M400 0v360M480 0v360M560 0v360"></path>
+        </g>
+
+        {motif === 'mail' && (
+          <g>
+            <rect class="art-shadow" x="118" y="78" width="404" height="214" rx="28"></rect>
+            <rect class="art-window" x="108" y="64" width="404" height="214" rx="28" fill={`url(#pane-${uid})`}></rect>
+            <path class="art-rule" d="M108 108h404"></path>
+            <circle class="art-dot" cx="136" cy="86" r="5"></circle>
+            <circle class="art-dot-soft" cx="154" cy="86" r="5"></circle>
+            <circle class="art-dot-soft" cx="172" cy="86" r="5"></circle>
+            <rect class="art-line" x="148" y="132" width="196" height="10" rx="5"></rect>
+            <rect class="art-line-soft" x="148" y="156" width="268" height="8" rx="4"></rect>
+            <rect class="art-line-soft" x="148" y="176" width="232" height="8" rx="4"></rect>
+            <rect class="art-line-soft" x="148" y="196" width="188" height="8" rx="4"></rect>
+            <rect class="art-chip" x="148" y="226" width="108" height="26" rx="13"></rect>
+            <g class="art-float">
+              <rect x="392" y="168" width="168" height="112" rx="20"></rect>
+              <path d="M412 196h128M412 220h92M412 244h108"></path>
+            </g>
+          </g>
+        )}
+
+        {motif === 'docs' && (
+          <g>
+            <rect class="art-shadow" x="168" y="58" width="168" height="236" rx="18"></rect>
+            <rect class="art-sheet" x="156" y="46" width="168" height="236" rx="18"></rect>
+            <rect class="art-shadow" x="292" y="86" width="188" height="236" rx="18"></rect>
+            <rect class="art-window" x="280" y="72" width="188" height="236" rx="18" fill={`url(#pane-${uid})`}></rect>
+            <rect class="art-line" x="308" y="112" width="112" height="10" rx="5"></rect>
+            <rect class="art-line-soft" x="308" y="140" width="132" height="8" rx="4"></rect>
+            <rect class="art-line-soft" x="308" y="160" width="118" height="8" rx="4"></rect>
+            <rect class="art-line-soft" x="308" y="180" width="96" height="8" rx="4"></rect>
+            <rect class="art-chip" x="308" y="214" width="84" height="24" rx="12"></rect>
+            <circle class="art-seal" cx="430" cy="268" r="22"></circle>
+          </g>
+        )}
+
+        {motif === 'sms' && (
+          <g>
+            <rect class="art-shadow" x="78" y="78" width="268" height="132" rx="28"></rect>
+            <rect class="art-window" x="68" y="64" width="268" height="132" rx="28" fill={`url(#pane-${uid})`}></rect>
+            <rect class="art-line" x="96" y="100" width="148" height="10" rx="5"></rect>
+            <rect class="art-line-soft" x="96" y="124" width="188" height="8" rx="4"></rect>
+            <rect class="art-line-soft" x="96" y="144" width="124" height="8" rx="4"></rect>
+            <rect class="art-shadow" x="292" y="168" width="276" height="132" rx="28"></rect>
+            <rect class="art-bubble" x="280" y="154" width="276" height="132" rx="28"></rect>
+            <rect class="art-line" x="308" y="190" width="168" height="10" rx="5"></rect>
+            <rect class="art-line-soft" x="308" y="214" width="196" height="8" rx="4"></rect>
+            <rect class="art-line-soft" x="308" y="234" width="132" height="8" rx="4"></rect>
+            <circle class="art-seal" cx="548" cy="92" r="18"></circle>
+          </g>
+        )}
+
+        {motif === 'hostel' && (
+          <g>
+            <rect class="art-shadow" x="96" y="86" width="448" height="214" rx="26"></rect>
+            <rect class="art-window" x="84" y="72" width="448" height="214" rx="26" fill={`url(#pane-${uid})`}></rect>
+            <path class="art-rule" d="M84 114h448"></path>
+            <rect class="art-room" x="112" y="136" width="112" height="118" rx="16"></rect>
+            <rect class="art-room" x="244" y="136" width="112" height="118" rx="16"></rect>
+            <rect class="art-room art-room-hot" x="376" y="136" width="128" height="118" rx="16"></rect>
+            <rect class="art-line" x="128" y="156" width="64" height="8" rx="4"></rect>
+            <rect class="art-line-soft" x="128" y="176" width="48" height="7" rx="3.5"></rect>
+            <rect class="art-line" x="260" y="156" width="64" height="8" rx="4"></rect>
+            <rect class="art-line-soft" x="260" y="176" width="48" height="7" rx="3.5"></rect>
+            <rect class="art-line" x="394" y="156" width="72" height="8" rx="4"></rect>
+            <rect class="art-chip" x="394" y="206" width="72" height="22" rx="11"></rect>
+          </g>
+        )}
+
+        {motif === 'chart' && (
+          <g>
+            <rect class="art-shadow" x="86" y="62" width="468" height="246" rx="28"></rect>
+            <rect class="art-window" x="74" y="48" width="468" height="246" rx="28" fill={`url(#pane-${uid})`}></rect>
+            <path class="art-rule" d="M74 90h468"></path>
+            <rect class="art-bar" x="124" y="196" width="46" height="62" rx="10"></rect>
+            <rect class="art-bar" x="190" y="156" width="46" height="102" rx="10"></rect>
+            <rect class="art-bar" x="256" y="176" width="46" height="82" rx="10"></rect>
+            <rect class="art-bar art-bar-hot" x="322" y="118" width="46" height="140" rx="10"></rect>
+            <rect class="art-bar" x="388" y="148" width="46" height="110" rx="10"></rect>
+            <rect class="art-bar" x="454" y="168" width="46" height="90" rx="10"></rect>
+            <path class="art-trend" d="M136 188c48-28 78-8 118-36s86-8 132-46 78 8 118-18"></path>
+          </g>
+        )}
+
+        {motif === 'keys' && (
+          <g>
+            <rect class="art-shadow" x="62" y="92" width="516" height="188" rx="28"></rect>
+            <rect class="art-window" x="50" y="78" width="516" height="188" rx="28" fill={`url(#pane-${uid})`}></rect>
+            <g class="art-key">
+              <rect x="78" y="112" width="52" height="36" rx="9"></rect>
+              <rect x="140" y="112" width="52" height="36" rx="9"></rect>
+              <rect x="202" y="112" width="52" height="36" rx="9"></rect>
+              <rect x="264" y="112" width="52" height="36" rx="9"></rect>
+              <rect x="326" y="112" width="52" height="36" rx="9"></rect>
+              <rect x="388" y="112" width="52" height="36" rx="9"></rect>
+              <rect x="450" y="112" width="88" height="36" rx="9"></rect>
+              <rect x="78" y="160" width="78" height="36" rx="9"></rect>
+              <rect x="166" y="160" width="248" height="36" rx="9"></rect>
+              <rect x="424" y="160" width="114" height="36" rx="9"></rect>
+              <rect class="art-key-hot" x="166" y="208" width="248" height="32" rx="9"></rect>
+            </g>
+          </g>
+        )}
+
+        {motif === 'books' && (
+          <g>
+            <rect class="art-shadow" x="108" y="78" width="424" height="214" rx="26"></rect>
+            <rect class="art-window" x="96" y="64" width="424" height="214" rx="26" fill={`url(#pane-${uid})`}></rect>
+            <rect class="art-spine" x="132" y="104" width="78" height="142" rx="10"></rect>
+            <rect class="art-spine art-spine-2" x="224" y="88" width="86" height="158" rx="10"></rect>
+            <rect class="art-spine" x="324" y="116" width="74" height="130" rx="10"></rect>
+            <rect class="art-spine art-spine-2" x="412" y="100" width="72" height="146" rx="10"></rect>
+            <rect class="art-line" x="148" y="128" width="46" height="7" rx="3.5"></rect>
+            <rect class="art-line" x="242" y="116" width="50" height="7" rx="3.5"></rect>
+            <rect class="art-chip" x="148" y="214" width="46" height="14" rx="7"></rect>
+          </g>
+        )}
+
+        {motif === 'campus' && (
+          <g>
+            <rect class="art-shadow" x="92" y="70" width="456" height="230" rx="28"></rect>
+            <rect class="art-window" x="80" y="56" width="456" height="230" rx="28" fill={`url(#pane-${uid})`}></rect>
+            <path class="art-rule" d="M80 98h456"></path>
+            <rect class="art-line" x="112" y="122" width="168" height="10" rx="5"></rect>
+            <rect class="art-line-soft" x="112" y="146" width="220" height="8" rx="4"></rect>
+            <rect class="art-choice" x="112" y="176" width="188" height="72" rx="16"></rect>
+            <rect class="art-choice art-choice-hot" x="316" y="176" width="188" height="72" rx="16"></rect>
+            <rect class="art-line" x="132" y="198" width="92" height="8" rx="4"></rect>
+            <rect class="art-line-soft" x="132" y="216" width="68" height="7" rx="3.5"></rect>
+            <rect class="art-line" x="336" y="198" width="108" height="8" rx="4"></rect>
+            <rect class="art-chip" x="336" y="216" width="64" height="16" rx="8"></rect>
+          </g>
+        )}
+
+        {motif === 'venture' && (
+          <g>
+            <rect class="art-shadow" x="78" y="68" width="300" height="230" rx="26"></rect>
+            <rect class="art-window" x="66" y="54" width="300" height="230" rx="26" fill={`url(#pane-${uid})`}></rect>
+            <rect class="art-line" x="96" y="92" width="148" height="10" rx="5"></rect>
+            <rect class="art-metric" x="96" y="124" width="112" height="64" rx="16"></rect>
+            <rect class="art-metric" x="222" y="124" width="112" height="64" rx="16"></rect>
+            <rect class="art-line-soft" x="96" y="210" width="196" height="8" rx="4"></rect>
+            <rect class="art-line-soft" x="96" y="230" width="148" height="8" rx="4"></rect>
+            <rect class="art-shadow" x="392" y="108" width="176" height="176" rx="26"></rect>
+            <rect class="art-bubble" x="380" y="94" width="176" height="176" rx="26"></rect>
+            <rect class="art-bar" x="408" y="188" width="22" height="48" rx="7"></rect>
+            <rect class="art-bar" x="440" y="160" width="22" height="76" rx="7"></rect>
+            <rect class="art-bar art-bar-hot" x="472" y="136" width="22" height="100" rx="7"></rect>
+            <rect class="art-bar" x="504" y="172" width="22" height="64" rx="7"></rect>
+          </g>
+        )}
+
+        {motif === 'grid' && (
+          <g>
+            <rect class="art-shadow" x="118" y="70" width="404" height="220" rx="28"></rect>
+            <rect class="art-window" x="106" y="56" width="404" height="220" rx="28" fill={`url(#pane-${uid})`}></rect>
+            <rect class="art-line" x="142" y="108" width="180" height="10" rx="5"></rect>
+            <rect class="art-line-soft" x="142" y="136" width="248" height="8" rx="4"></rect>
+            <rect class="art-line-soft" x="142" y="156" width="210" height="8" rx="4"></rect>
+            <rect class="art-chip" x="142" y="196" width="96" height="24" rx="12"></rect>
+          </g>
+        )}
+      </svg>
+    </div>
+  )}
+</div>

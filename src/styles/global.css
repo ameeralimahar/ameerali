@@ -728,7 +728,7 @@ html[data-theme="light"] .cover-art .art-shadow { fill: rgba(40, 32, 18, 0.12); 
 
 .contact-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(230px, 0.75fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
   gap: 1.5rem;
   align-items: start;
 }
@@ -750,7 +750,7 @@ html[data-theme="light"] .cover-art .art-shadow { fill: rgba(40, 32, 18, 0.12); 
 .contact-card dd {
   margin: 0.22rem 0 0;
   font-family: var(--display);
-  font-size: 1.18rem;
+  font-size: 1.08rem;
   letter-spacing: -0.03em;
   line-height: 1.25;
 }
@@ -913,6 +913,7 @@ html[data-theme="light"] .cover-art .art-shadow { fill: rgba(40, 32, 18, 0.12); 
   .menu-btn { display: inline-flex; grid-column: 2; grid-row: 1; align-self: center; min-height: 36px; padding: 0.25rem 0.8rem; }
   .profile-actions { display: none; }
   .profile-open { gap: 0.15rem 0.35rem; margin-top: 0.18rem; font-size: 0.64rem; }
+  .profile-place { white-space: nowrap; }
   .profile-avail { flex-basis: 100%; padding-left: 0.85rem; }
   .profile-open span.profile-place + span.profile-avail::before { content: none; margin: 0; }
   .note { grid-template-columns: 1fr; }
@@ -965,6 +966,15 @@ html[data-theme="light"] .cover-art .art-shadow { fill: rgba(40, 32, 18, 0.12); 
   .media { aspect-ratio: 16 / 9; }
   h1 { font-size: 2.15rem; }
   .job-when { padding-top: 0; }
+}
+
+@media (max-width: 360px) {
+  .profile-bar { padding: 0.65rem 0.7rem; gap: 0.55rem; }
+  .monogram { width: 2.45rem; height: 2.45rem; }
+  .profile-name { font-size: 1.08rem; }
+  .profile-role { font-size: 0.74rem; }
+  .profile-open { font-size: 0.6rem; }
+  .menu-btn { padding: 0.22rem 0.7rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

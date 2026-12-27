@@ -1,0 +1,32 @@
+---
+import { SITE, withBase } from '../lib/site';
+
+const path = Astro.url.pathname;
+const links = [
+  { href: withBase('/'), label: 'Home', match: withBase('/') },
+  { href: withBase('/projects/'), label: 'Projects', match: withBase('/projects/') },
+  { href: withBase('/posts/'), label: 'Writing', match: withBase('/posts/') },
+  { href: withBase('/certifications/'), label: 'Credentials', match: withBase('/certifications/') },
+];
+
+function current(match: string) {
+  if (match === withBase('/')) return path === match || path === withBase('') ? 'page' : undefined;
+  return path.startsWith(match) ? 'page' : undefined;
+}
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href={withBase('/')}>
+      <span class="brand-mark" aria-hidden="true">AA</span>
+      <span>{SITE.name}</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      {links.map((link) => (
+        <a href={link.href} aria-current={current(link.match)} data-astro-prefetch>{link.label}</a>
+      ))}
+      <a href={withBase('/resume.pdf')} data-astro-prefetch="false">Resume</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to light theme">Light</button>
+    </nav>
+  </div>
+</header>

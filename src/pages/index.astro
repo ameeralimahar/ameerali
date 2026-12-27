@@ -1,0 +1,178 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { SITE, withBase } from '../lib/site';
+import { achievements, experience, leadership, skills, summary } from '../data/profile';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const featured = projects.filter((p) => p.data.featured).slice(0, 6);
+const posts = (await getCollection('posts')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<Base title={SITE.title} description={SITE.description} path="/">
+  <section class="wrap hero">
+    <div>
+      <p class="kicker">{SITE.location} · {SITE.availability}</p>
+      <h1>DevOps and cloud systems that ship with a rollback path.</h1>
+      <p class="lede">{summary}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={withBase('/projects/')}>View projects</a>
+        <a class="btn" href={withBase('/resume.pdf')}>Download resume</a>
+        <a class="btn" href={`mailto:${SITE.email}`}>Email</a>
+      </div>
+    </div>
+    <aside class="pipeline" aria-label="Release pipeline motif">
+      <p class="pipeline-label">release.yml · staging → scan → approve → prod</p>
+      <div class="pipe-track">
+        <div class="pipe-step"><div class="pipe-dot"></div><strong>Build</strong><span>CodeBuild</span></div>
+        <div class="pipe-step"><div class="pipe-dot"></div><strong>Stage</strong><span>health check</span></div>
+        <div class="pipe-step"><div class="pipe-dot"></div><strong>Scan</strong><span>Trivy · ZAP</span></div>
+        <div class="pipe-step"><div class="pipe-dot"></div><strong>Approve</strong><span>manual gate</span></div>
+        <div class="pipe-step"><div class="pipe-dot"></div><strong>Deploy</strong><span>rollback ready</span></div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Work</p>
+          <h2>Selected production and infrastructure projects</h2>
+        </div>
+        <a href={withBase('/projects/')}>All {projects.length} projects</a>
+      </div>
+      <div class="card-grid">
+        {featured.map((project) => (
+          <a class="card reveal" href={withBase(`/projects/${project.id}/`)}>
+            {project.data.cover && (
+              <div class="thumb">
+                <img src={withBase(project.data.cover)} alt={project.data.coverAlt ?? ''} width="640" height="360" loading="lazy" decoding="async" />
+              </div>
+            )}
+            <span class="chip">{project.data.category}</span>
+            <h3>{project.data.title}</h3>
+            <p class="grow">{project.data.tagline}</p>
+            <span class="muted">Read project →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience">
+    <div class="wrap">
+      <p class="kicker">Experience</p>
+      <h2>Where the production work happened</h2>
+      <div class="timeline">
+        {experience.map((job) => (
+          <article class="job reveal">
+            <header>
+              <div>
+                <h3>{job.role}</h3>
+                <p class="org">{job.org} · {job.location}</p>
+              </div>
+              <p class="muted">{job.dates}</p>
+            </header>
+            {job.groups.map((group) => (
+              <>
+                <h4>{group.title}</h4>
+                <ul>
+                  {group.items.map((item) => <li>{item}</li>)}
+                </ul>
+              </>
+            ))}
+          </article>
+        ))}
+        <article class="job reveal">
+          <header>
+            <div>
+              <h3>{SITE.education.degree}</h3>
+              <p class="org">{SITE.education.school} · {SITE.location}</p>
+            </div>
+            <p class="muted">{SITE.education.years}</p>
+          </header>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="wrap">
+      <p class="kicker">Skills</p>
+      <h2>Tools used on the job</h2>
+      <div class="grid-2">
+        {skills.map((group) => (
+          <div class="skill-block reveal">
+            <h3>{group.group}</h3>
+            <div class="chip-row">
+              {group.items.map((item) => <span class="chip">{item}</span>)}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Writing</p>
+          <h2>Notes from the work</h2>
+        </div>
+        <a href={withBase('/posts/')}>All posts</a>
+      </div>
+      <div class="grid-2">
+        {posts.map((post) => (
+          <a class="card reveal" href={withBase(`/posts/${post.id}/`)}>
+            <p class="muted">{post.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
+            <h3>{post.data.title}</h3>
+            <p>{post.data.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">Beyond the role</p>
+      <h2>Scholarships and coordination</h2>
+      <div class="grid-2">
+        {achievements.map((item) => (
+          <article class="card reveal">
+            <p class="muted">{item.date}</p>
+            <h3>{item.title}</h3>
+            <p>{item.detail}</p>
+            {item.url && <a href={item.url}>About {item.title}</a>}
+          </article>
+        ))}
+      </div>
+      <div class="grid-3" style="margin-top:1rem">
+        {leadership.map((item) => (
+          <article class="card reveal">
+            <h3>{item.title}</h3>
+            <p class="muted">{item.org}</p>
+            <p>{item.detail}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap">
+      <p class="kicker">Contact</p>
+      <h2>Open to DevOps, Cloud, and SRE roles</h2>
+      <div class="contact-box">
+        <p class="lede">Email is the fastest way to reach me. There is no contact form and no server on this site.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={`mailto:${SITE.email}`}>Write to {SITE.email}</a>
+          <button class="btn" type="button" data-copy-email={SITE.email}>Copy email</button>
+        </div>
+        <p class="copy-status" data-copy-status aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</Base>

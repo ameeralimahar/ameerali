@@ -1,37 +1,21 @@
 {
   "name": "ameer-ali-portfolio",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
+  "type": "module",
+  "description": "Ameer Ali — DevOps and Cloud Engineer portfolio. Static Astro site.",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint",
-    "seed": "node -r dotenv/config scripts/seed.mjs"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node scripts/check-site.mjs"
   },
   "dependencies": {
-    "@google/generative-ai": "^0.21.0",
-    "@hello-pangea/dnd": "^18.0.1",
-    "@supabase/ssr": "^0.5.1",
-    "@supabase/supabase-js": "^2.45.0",
-    "@tiptap/extension-placeholder": "^3.27.1",
-    "@tiptap/react": "^3.27.1",
-    "@tiptap/starter-kit": "^3.27.1",
-    "framer-motion": "^11.3.31",
-    "next": "14.2.5",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "recharts": "^3.9.1",
-    "resend": "^6.17.0"
+    "astro": "^5.18.2"
   },
   "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "autoprefixer": "^10.4.19",
-    "dotenv": "^16.4.5",
-    "postcss": "^8.4.39",
-    "tailwindcss": "^3.4.6",
-    "typescript": "^5"
+    "@astrojs/check": "^0.9.6",
+    "typescript": "^5.9.3"
   }
 }

@@ -32,5 +32,12 @@ function current(match: string) {
       </li>
     ))}
   </ul>
+  <div class="side-extra">
+    <a href={withBase('/resume.pdf')}>Download resume</a>
+    <a href={`mailto:${SITE.email}`}>Email</a>
+    <a href={SITE.github}>GitHub</a>
+    <a href={SITE.linkedin}>LinkedIn</a>
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to light theme">Light</button>
+  </div>
   <p class="side-foot">{SITE.location}</p>
 </nav>

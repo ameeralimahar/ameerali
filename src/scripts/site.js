@@ -5,11 +5,11 @@ function currentTheme() {
 }
 
 function syncToggle() {
-  const btn = document.querySelector('[data-theme-toggle]');
-  if (!btn) return;
   const next = currentTheme() === 'dark' ? 'light' : 'dark';
-  btn.setAttribute('aria-label', `Switch to ${next} theme`);
-  btn.textContent = currentTheme() === 'dark' ? 'Light' : 'Dark';
+  document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+    btn.setAttribute('aria-label', `Switch to ${next} theme`);
+    btn.textContent = currentTheme() === 'dark' ? 'Light' : 'Dark';
+  });
 }
 
 function initTheme() {
@@ -18,13 +18,15 @@ function initTheme() {
     if (stored === 'light' || stored === 'dark') root.dataset.theme = stored;
   } catch {}
   syncToggle();
-  document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
-    const next = currentTheme() === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try {
-      localStorage.setItem('aa-theme', next);
-    } catch {}
-    syncToggle();
+  document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = currentTheme() === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem('aa-theme', next);
+      } catch {}
+      syncToggle();
+    });
   });
 }
 

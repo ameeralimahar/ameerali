@@ -1,105 +1,60 @@
-# Ameer Ali — Portfolio v2 (Supabase-powered)
+# Ameer Ali — DevOps & Cloud portfolio
 
-Phase 1 of the advanced portfolio: a dynamic, database-driven public site.
-Every project, cert, and piece of site copy is stored in Supabase instead
-of hardcoded — so the admin dashboard (Phase 2) and GitHub auto-sync can
-both write into the same tables the public site reads from.
+Static [Astro](https://astro.build/) site for [Ameer Ali](https://github.com/ameeralimahar), positioned as a DevOps and Cloud engineer. Content lives in the repository as Markdown and TypeScript data. There is no database, admin dashboard, or server-side contact form.
 
-## What's in this phase
+Until a custom domain is attached, the public URL is:
 
-- Public site (Hero, About, Stats, Skills, Projects, Experience,
-  Certifications, Contact) — all pulling live data from Supabase
-- Full Postgres schema (`supabase/schema.sql`) covering projects, posts,
-  certifications, achievements, page-view analytics, and site settings
-- Seed data (`supabase/seed.sql`) with your real project history, seeded
-  as **drafts** so nothing goes live until you review it
-- Self-hosted analytics: every page view pings `page_views` anonymously
-  (no cookies, no GA)
-- GitHub auto-sync API route (`/api/sync-github`) + Vercel Cron config —
-  pulls your repos daily and creates new ones as draft projects
-- Row Level Security so the public can only ever read `status = 'published'`
-  rows, and only an authenticated session (you) can write
+**https://ameeralimahar.github.io/ameerali/**
 
-## Not yet built (Phase 2)
+## Local development
 
-- `/admin` dashboard UI (CRUD forms, analytics charts, rich text editor)
-- Magic-link auth wiring for the admin route
-- AI features (README → project description generator, RAG chatbot, etc.)
-
-This phase is deliberately scoped so Phase 2 is additive — no schema or
-architecture changes needed, just new routes and components on top.
-
-## Setup
-
-### 1. Create a Supabase project
-Go to [supabase.com](https://supabase.com), create a new project, and grab
-your Project URL + anon key from **Settings > API**.
-
-### 2. Run the schema
-Supabase dashboard → **SQL Editor** → paste and run `supabase/schema.sql`.
-
-### 3. Seed placeholder content
-Same SQL Editor → paste and run `supabase/seed.sql`. This inserts your
-real project history as **drafts** — go to **Table Editor > projects**,
-review each row, fill in `demo_url` / `repo_url` / `cover_image_url`
-where you have them, then change `status` to `published` for the ones
-you want live.
-
-### 4. Environment variables
 ```bash
-cp .env.example .env.local
-```
-Fill in `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-from step 1. For the GitHub sync route, also fill in
-`SUPABASE_SERVICE_ROLE_KEY` (Settings > API > service_role — keep this
-secret, never commit it) and `GITHUB_USERNAME`.
-
-### 5. Run locally
-```bash
-npm install
+npm ci
 npm run dev
 ```
 
-### 6. Deploy to Vercel
 ```bash
-vercel
-```
-Then add the same environment variables in **Vercel Project Settings >
-Environment Variables** (including `CRON_SECRET`, which you generate
-yourself — any long random string).
-
-## GitHub auto-sync
-
-Once deployed, Vercel Cron will hit `/api/sync-github` daily (see
-`vercel.json` — adjust the schedule if you want it more/less frequent).
-It pulls your public repos, skips forks/archives, and:
-- Creates new repos as **draft** projects (never auto-publishes)
-- Updates metadata (stars, last commit, description) on repos it already
-  synced before, without touching your `status` or edits
-
-You can also trigger it manually any time:
-```bash
-curl -H "Authorization: Bearer YOUR_CRON_SECRET" https://your-site.vercel.app/api/sync-github
+npm run build
+npm test
+npm run preview
 ```
 
-## Content model quick reference
+`npm test` checks the production build for unique titles and descriptions, canonical URLs, heading structure, internal links, sitemap/robots, and banned leftover copy from the previous site.
 
-| Table            | Purpose                                      |
-|-------------------|-----------------------------------------------|
-| `projects`         | Portfolio project cards + detail data          |
-| `posts`            | Blog / dev-log entries (not yet rendered — Phase 2) |
-| `certifications`   | Cert badges shown in the Certifications section |
-| `achievements`     | Awards/milestones (schema ready, not yet rendered) |
-| `page_views`       | Anonymous analytics pings                      |
-| `site_settings`    | Single-row hero copy, contact links, resume URL |
+## Hosting
 
-## Next steps
+GitHub Actions builds and checks every pull request (`.github/workflows/ci.yml`). A push to `main` builds, checks, and deploys to GitHub Pages (`.github/workflows/pages.yml`).
 
-Ready for Phase 2 whenever you are:
-1. `/admin` dashboard with magic-link auth (Supabase Auth — just your
-   email allow-listed)
-2. CRUD UI for all tables above, drag-to-reorder, image/video upload via
-   Supabase Storage
-3. Analytics charts reading from `page_views`
-4. AI features: RAG "Ask My Portfolio" chatbot, GitHub README →
-   auto-generated project description, weekly traffic summaries
+In the repository settings, set **Pages → Source** to **GitHub Actions**.
+
+## Switch to a custom domain
+
+Hosting is controlled in one file: [`site.config.mjs`](site.config.mjs).
+
+1. Buy the domain and decide the canonical host (for example `https://ameerali.com`).
+2. Edit `site.config.mjs`:
+
+```js
+export const siteUrl = 'https://ameerali.com';
+export const siteBase = '/';
+```
+
+3. Add `public/CNAME` containing only the domain, for example `ameerali.com`.
+4. Point DNS at GitHub Pages (apex `A`/`ALIAS` records, or a `www` `CNAME` to `ameeralimahar.github.io`).
+5. In GitHub Pages settings, set the custom domain and enable HTTPS.
+
+Rebuild after that change so canonical URLs, the sitemap, Open Graph tags, and `llms.txt` all use the new origin. Internal links already follow `siteBase`.
+
+## Content
+
+| Path | What it holds |
+| --- | --- |
+| `src/content/projects/` | Project pages |
+| `src/content/posts/` | Writing |
+| `src/data/profile.ts` | Summary, skills, experience, certifications, achievements |
+| `public/resume.pdf` | Downloadable DevOps resume |
+| `public/images/` | Self-hosted WebP images |
+
+## Contact
+
+The site uses a `mailto:` link and a copy-email button. No form backend is required.

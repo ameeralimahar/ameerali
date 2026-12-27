@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { withBase } from '../../lib/site';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base
+  title="Projects"
+  description="Production portals, AWS release work, PagiTools, and earlier software projects by Ameer Ali."
+  path="/projects/"
+>
+  <section class="wrap section" style="border:0;padding-top:2.4rem">
+    <p class="kicker">Portfolio</p>
+    <h1>Projects</h1>
+    <p class="lede">Production STS systems and release engineering first, then public tools and earlier software work.</p>
+    <div class="card-grid">
+      {projects.map((project) => (
+        <a class="card reveal" href={withBase(`/projects/${project.id}/`)}>
+          {project.data.cover && (
+            <div class="thumb">
+              <img src={withBase(project.data.cover)} alt={project.data.coverAlt ?? ''} width="640" height="360" loading="lazy" decoding="async" />
+            </div>
+          )}
+          <span class="chip">{project.data.category}</span>
+          <h2>{project.data.title}</h2>
+          <p class="grow">{project.data.tagline}</p>
+          <span class="muted">Read project →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

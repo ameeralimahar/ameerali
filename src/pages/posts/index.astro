@@ -11,20 +11,21 @@ const posts = (await getCollection('posts')).sort((a, b) => b.data.date.valueOf(
   description="Technical notes by Ameer Ali on HTML platform features and an OpenCV OMR grading pipeline."
   path="/posts/"
 >
-  <section class="wrap page-hero">
-    <p class="section-kicker">Writing</p>
-    <h1>Notes</h1>
-    <p class="lede">Two technical notes on HTML platform features and an OpenCV grading pipeline.</p>
-  </section>
-  <section class="wrap section" style="padding-top:0">
-    <div class="note-list">
-      {posts.map((post) => (
-        <a class="note reveal" href={withBase(`/posts/${post.id}/`)}>
-          <p class="muted">{post.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
+  <p class="kicker">Notes</p>
+  <h1>Writing</h1>
+  <p class="lede">Two technical notes on HTML platform features and an OpenCV grading pipeline.</p>
+  <div class="note-list">
+    {posts.map((post) => (
+      <a class="note reveal" href={withBase(`/posts/${post.id}/`)}>
+        {post.data.cover && (
+          <img src={withBase(post.data.cover)} alt="" width="320" height="180" loading="lazy" decoding="async" />
+        )}
+        <div>
+          <p class="kicker">{post.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
           <h2>{post.data.title}</h2>
           <p>{post.data.description}</p>
-        </a>
-      ))}
-    </div>
-  </section>
+        </div>
+      </a>
+    ))}
+  </div>
 </Base>

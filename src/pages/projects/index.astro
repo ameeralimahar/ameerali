@@ -5,21 +5,28 @@ import ProjectCover from '../../components/ProjectCover.astro';
 import { withBase } from '../../lib/site';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const isDevopsOrAws = (project: (typeof projects)[number]) =>
+  project.data.category === 'DevOps' ||
+  project.data.category === 'Cloud' ||
+  project.data.stack.some((item) => item.includes('AWS'));
+
+const primary = projects.filter(isDevopsOrAws);
+const rest = projects.filter((project) => !isDevopsOrAws(project));
 ---
 
 <Base
   title="Projects"
-  description="Production portals, AWS release work, PagiTools, and earlier software projects by Ameer Ali."
+  description="DevOps and AWS projects by Ameer Ali, followed by earlier software work."
   path="/projects/"
 >
-  <section class="wrap page-hero">
-    <p class="section-kicker">Portfolio</p>
-    <h1>Work</h1>
-    <p class="lede">Production STS systems and release engineering first, then public tools and earlier software work.</p>
-  </section>
-  <section class="wrap section" style="padding-top:0">
-    <div class="project-grid">
-      {projects.map((project) => (
+  <p class="kicker">Selected work</p>
+  <h1>Projects</h1>
+  <p class="lede">Release, cloud, and platform work first. Earlier software projects follow.</p>
+
+  <section class="project-group">
+    <h2>DevOps and AWS</h2>
+    <div class="project-list">
+      {primary.map((project) => (
         <a class="project-card reveal" href={withBase(`/projects/${project.id}/`)}>
           <ProjectCover
             title={project.data.title}
@@ -30,7 +37,30 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
           />
           <div class="body">
             <span class="badge">{project.data.category}</span>
-            <h2>{project.data.title}</h2>
+            <h3>{project.data.title}</h3>
+            <p>{project.data.tagline}</p>
+            <span class="card-cta">View project</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="project-group">
+    <h2>Other projects</h2>
+    <div class="project-list">
+      {rest.map((project) => (
+        <a class="project-card reveal" href={withBase(`/projects/${project.id}/`)}>
+          <ProjectCover
+            title={project.data.title}
+            category={project.data.category}
+            slug={project.id}
+            cover={project.data.cover ? withBase(project.data.cover) : undefined}
+            coverAlt={project.data.coverAlt}
+          />
+          <div class="body">
+            <span class="badge">{project.data.category}</span>
+            <h3>{project.data.title}</h3>
             <p>{project.data.tagline}</p>
             <span class="card-cta">View project</span>
           </div>

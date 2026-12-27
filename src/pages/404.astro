@@ -9,13 +9,11 @@ import { withBase } from '../lib/site';
   path="/404.html"
   noindex={true}
 >
-  <section class="wrap page-hero">
-    <p class="section-kicker">404</p>
-    <h1>This path is not deployed.</h1>
-    <p class="lede">The page may have moved when the portfolio switched from the previous Next.js site.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href={withBase('/')}>Home</a>
-      <a class="btn" href={withBase('/projects/')}>Work</a>
-    </div>
-  </section>
+  <p class="kicker">404</p>
+  <h1>This path is not deployed.</h1>
+  <p class="lede">The page may have moved. The sections in the sidebar are the current map of the site.</p>
+  <div class="page-actions">
+    <a class="btn btn-primary" href={withBase('/')}>About</a>
+    <a class="btn" href={withBase('/projects/')}>Projects</a>
+  </div>
 </Base>

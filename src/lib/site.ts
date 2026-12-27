@@ -15,7 +15,7 @@ export const SITE = {
   education: {
     degree: 'BS Computer Science',
     school: 'Sukkur IBA University',
-    years: '2020–2024',
+    years: 'Oct 2020 – Jun 2024',
   },
   url: siteUrl.replace(/\/$/, ''),
   base: siteBase.endsWith('/') ? siteBase : `${siteBase}/`,

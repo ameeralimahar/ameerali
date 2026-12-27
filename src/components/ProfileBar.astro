@@ -1,0 +1,26 @@
+---
+import { SITE, withBase } from '../lib/site';
+---
+
+<header class="profile-bar">
+  <div class="profile-identity">
+    <span class="monogram" aria-hidden="true">AA</span>
+    <div>
+      <p class="profile-name">{SITE.name}</p>
+      <p class="profile-role">{SITE.headline}</p>
+      <p class="profile-open">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="profile-place">{SITE.location}</span>
+        <span class="profile-avail">Open to remote work and relocation</span>
+      </p>
+    </div>
+  </div>
+  <div class="profile-actions">
+    <a class="btn btn-primary" href={withBase('/resume.pdf')}>Download resume</a>
+    <a class="btn" href={`mailto:${SITE.email}`}>Email</a>
+    <a class="text-link" href={SITE.github}>GitHub</a>
+    <a class="text-link" href={SITE.linkedin}>LinkedIn</a>
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to light theme">Light</button>
+  </div>
+  <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+</header>

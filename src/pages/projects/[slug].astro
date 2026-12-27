@@ -41,14 +41,14 @@ const work = {
   image={project.data.cover ?? '/og.png'}
   schema={[crumbs, work]}
 >
-  <article class="wrap page-hero">
-    <p class="section-kicker"><a href={withBase('/projects/')}>Work</a> · {project.data.category}</p>
+  <article>
+    <p class="kicker"><a href={withBase('/projects/')}>Projects</a> · {project.data.category}</p>
     <h1>{project.data.title}</h1>
     <p class="lede">{project.data.tagline}</p>
     <div class="chip-row" style="margin-bottom:1.2rem">
       {project.data.stack.map((item) => <span class="chip">{item}</span>)}
     </div>
-    <div class="hero-actions">
+    <div class="page-actions">
       {project.data.demo && <a class="btn btn-primary" href={project.data.demo}>Live site</a>}
       {project.data.repo && <a class="btn" href={project.data.repo}>Source code</a>}
     </div>

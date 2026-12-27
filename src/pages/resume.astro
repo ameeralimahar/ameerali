@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import TechIcon from '../components/TechIcon.astro';
+import { SITE, withBase } from '../lib/site';
+import { experience, skills } from '../data/profile';
+---
+
+<Base
+  title="Resume"
+  description="Resume of Ameer Ali, DevOps and cloud engineer: experience at SIBA Testing Services, education, and skills."
+  path="/resume/"
+>
+  <p class="kicker">Record</p>
+  <h1>Resume</h1>
+  <p class="lede">Experience, education, and skills for the DevOps and cloud work at Sukkur IBA Testing Services.</p>
+  <div class="page-actions" style="margin-bottom:1.6rem">
+    <a class="btn btn-primary" href={withBase('/resume.pdf')}>Download resume</a>
+  </div>
+
+  <section class="block" style="margin-top:0">
+    <h2>Experience</h2>
+    <div class="timeline">
+      {experience.map((job) => (
+        <article class="job reveal">
+          <p class="job-when">{job.dates}</p>
+          <div class="job-card">
+            <h3>{job.role}</h3>
+            <p class="org">{job.org} · {job.location}</p>
+            {job.groups.map((group) => (
+              <div>
+                <h4>{group.title}</h4>
+                <ul>
+                  {group.items.map((item) => <li>{item}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Education</h2>
+    <article class="job reveal">
+      <p class="job-when">{SITE.education.years}</p>
+      <div class="job-card">
+        <h3>{SITE.education.degree}</h3>
+        <p class="org">{SITE.education.school}</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="block">
+    <h2>Skills</h2>
+    <div class="skill-board">
+      {skills.map((group) => (
+        <div class="skill-panel reveal">
+          <h3>{group.group}</h3>
+          <div class="skill-list">
+            {group.items.map((item) => (
+              <span class="skill-pill">
+                <TechIcon name={item} />
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>

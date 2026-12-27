@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
-import Header from '../components/Header.astro';
+import ProfileBar from '../components/ProfileBar.astro';
+import SideNav from '../components/SideNav.astro';
 import Footer from '../components/Footer.astro';
 import { SITE, absoluteUrl, pageTitle, withBase } from '../lib/site';
 
@@ -85,7 +86,7 @@ const graph = {
     <link rel="icon" href={withBase('/favicon-32.png')} sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
     <link rel="manifest" href={withBase('/manifest.webmanifest')} />
-    <meta name="theme-color" content="#08090d" />
+    <meta name="theme-color" content="#0b0a08" />
     <meta name="author" content={SITE.name} />
 
     <meta property="og:type" content={type} />
@@ -129,11 +130,18 @@ const graph = {
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <button class="nav-scrim" type="button" tabindex="-1" aria-hidden="true" data-nav-scrim></button>
-    <Header />
-    <main id="main">
-      <slot />
-    </main>
-    <Footer />
+    <div class="shell">
+      <ProfileBar />
+      <div class="workspace">
+        <SideNav />
+        <div class="stage">
+          <main id="main" class="panel">
+            <slot />
+          </main>
+          <Footer />
+        </div>
+      </div>
+    </div>
     <script>
       import '../scripts/site.js';
     </script>

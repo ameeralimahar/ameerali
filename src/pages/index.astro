@@ -1,199 +1,42 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import HeroConsole from '../components/HeroConsole.astro';
-import ProjectCover from '../components/ProjectCover.astro';
-import TechIcon from '../components/TechIcon.astro';
 import { SITE, withBase } from '../lib/site';
-import { achievements, experience, leadership, skills } from '../data/profile';
-
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const featured = projects.filter((p) => p.data.featured).slice(0, 5);
-const posts = (await getCollection('posts')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+import { areas, stats, summary } from '../data/profile';
 ---
 
 <Base title={SITE.title} description={SITE.description} path="/">
-  <section class="wrap hero" id="hero">
-    <div class="hero-copy">
-      <p class="eyebrow">{SITE.headline} · {SITE.location}</p>
-      <h1>Calm releases. Hardened production.</h1>
-      <p class="lede">
-        I’m Ameer Ali, a DevOps and cloud engineer at SIBA Testing Services. I replaced manual deploys across five portals with AWS CodePipeline and GitHub Actions, and I look after the Windows and CloudFront systems those portals run on.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href={withBase('/projects/')}>See the work</a>
-        <a class="btn" href={withBase('/resume.pdf')}>Download resume</a>
-        <a class="btn" href={`mailto:${SITE.email}`}>Email me</a>
-      </div>
-    </div>
-    <HeroConsole />
-    <ul class="facts">
-      <li><strong>5 portals</strong><span>Moved off manual deploys onto CodePipeline</span></li>
-      <li><strong>OIDC</strong><span>GitHub Actions with no stored AWS keys</span></li>
-      <li><strong>WAF</strong><span>Staged from COUNT to BLOCK with probe checks</span></li>
-    </ul>
-  </section>
+  <p class="kicker">Profile</p>
+  <h1>About</h1>
+  <p class="lede">{summary}</p>
 
-  <section class="section" id="work">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="section-kicker">Selected work</p>
-          <h2>Systems that have to stay up.</h2>
-        </div>
-        <a href={withBase('/projects/')}>All {projects.length} projects</a>
-      </div>
-      <div class="bento">
-        {featured.map((project) => (
-          <a class="project-card reveal" href={withBase(`/projects/${project.id}/`)}>
-            <ProjectCover
-              title={project.data.title}
-              category={project.data.category}
-              slug={project.id}
-              cover={project.data.cover ? withBase(project.data.cover) : undefined}
-              coverAlt={project.data.coverAlt}
-            />
-            <div class="body">
-              <span class="badge">{project.data.category}</span>
-              <h3>{project.data.title}</h3>
-              <p>{project.data.tagline}</p>
-              <span class="card-cta">View project</span>
-            </div>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
+  <div class="stats">
+    {stats.map((stat) => (
+      <article class="stat reveal">
+        <strong data-count={stat.value}>{stat.value.toLocaleString('en-US')}</strong>
+        <span>{stat.label}</span>
+        <p>{stat.detail}</p>
+      </article>
+    ))}
+  </div>
 
-  <section class="section" id="experience">
-    <div class="wrap">
-      <p class="section-kicker">Experience</p>
-      <h2>The work behind the portals.</h2>
-      <div class="timeline">
-        {experience.map((job) => (
-          <article class="job reveal">
-            <p class="job-when">{job.dates}</p>
-            <div class="job-card">
-              <h3>{job.role}</h3>
-              <p class="org">{job.org} · {job.location}</p>
-              {job.groups.map((group) => (
-                <div class="job-group">
-                  <h4>{group.title}</h4>
-                  <ul>
-                    {group.items.map((item) => <li>{item}</li>)}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </article>
-        ))}
-        <article class="job reveal">
-          <p class="job-when">{SITE.education.years}</p>
-          <div class="job-card">
-            <h3>{SITE.education.degree}</h3>
-            <p class="org">{SITE.education.school} · {SITE.location}</p>
+  <section class="block">
+    <p class="kicker">Areas of work</p>
+    <h2>What I look after</h2>
+    <div class="area-list">
+      {areas.map((area, index) => (
+        <article class="area reveal">
+          <span class="area-index">{String(index + 1).padStart(2, '0')}</span>
+          <div>
+            <h3>{area.title}</h3>
+            <p>{area.text}</p>
           </div>
         </article>
-      </div>
+      ))}
     </div>
   </section>
 
-  <section class="section" id="skills">
-    <div class="wrap">
-      <p class="section-kicker">Skills</p>
-      <h2>The tools I actually use.</h2>
-      <div class="skill-board">
-        {skills.map((group) => (
-          <div class="skill-panel reveal">
-            <h3>{group.group}</h3>
-            <div class="skill-list">
-              {group.items.map((item) => (
-                <span class="skill-pill">
-                  <TechIcon name={item} />
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="writing">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="section-kicker">Writing</p>
-          <h2>Notes from the work.</h2>
-        </div>
-        <a href={withBase('/posts/')}>All posts</a>
-      </div>
-      <div class="note-list">
-        {posts.map((post) => (
-          <a class="note reveal" href={withBase(`/posts/${post.id}/`)}>
-            <p class="muted">{post.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
-            <h3>{post.data.title}</h3>
-            <p>{post.data.description}</p>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <p class="section-kicker">Beyond the role</p>
-      <h2>Scholarships and coordination.</h2>
-      <div class="plain-grid">
-        {achievements.map((item) => (
-          <article class="plain reveal">
-            <p class="muted">{item.date}</p>
-            <h3>{item.title}</h3>
-            <p>{item.detail}</p>
-            {item.url && <a href={item.url}>About {item.title}</a>}
-          </article>
-        ))}
-        {leadership.map((item) => (
-          <article class="plain reveal">
-            <h3>{item.title}</h3>
-            <p class="muted">{item.org}</p>
-            <p>{item.detail}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap contact-close" id="contact">
-    <div class="contact-copy">
-      <p class="section-kicker">Contact</p>
-      <h2>If you’re hiring for DevOps, Cloud, or SRE, I’d like to hear from you.</h2>
-      <p class="lede">I’m open to remote work and relocation. A short email is the easiest way to start — I read every note and I’ll reply.</p>
-      <a class="email-line" href={`mailto:${SITE.email}`}>{SITE.email}</a>
-      <div class="hero-actions" style="margin-top:1.2rem">
-        <a class="btn btn-primary" href={`mailto:${SITE.email}`}>Write to me</a>
-        <button class="btn" type="button" data-copy-email={SITE.email}>Copy email</button>
-        <a class="btn" href={SITE.linkedin}>LinkedIn</a>
-      </div>
-      <p class="copy-status" data-copy-status aria-live="polite"></p>
-    </div>
-    <aside class="contact-aside">
-      <p class="section-kicker">Details</p>
-      <dl>
-        <div>
-          <dt>Based in</dt>
-          <dd>{SITE.location}</dd>
-        </div>
-        <div>
-          <dt>Availability</dt>
-          <dd>{SITE.availability}</dd>
-        </div>
-        <div>
-          <dt>Current role</dt>
-          <dd>DevOps and cloud engineer at SIBA Testing Services</dd>
-        </div>
-      </dl>
-    </aside>
-  </section>
+  <div class="page-actions" style="margin-top:1.8rem">
+    <a class="btn btn-primary" href={withBase('/resume/')}>Read the resume</a>
+    <a class="btn" href={withBase('/pipeline/')}>See the release pipeline</a>
+  </div>
 </Base>

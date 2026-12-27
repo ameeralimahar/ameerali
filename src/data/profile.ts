@@ -1,5 +1,5 @@
 export const summary =
-  'DevOps and cloud engineer at SIBA Testing Services (STS) who replaced manual deployments across five portals with automated AWS CodePipeline and GitHub Actions (OIDC) workflows featuring staging, security scans, manual approval, and rollback. Hardens and monitors production Windows/IIS and S3/CloudFront systems with AWS WAF, CloudWatch, and SSM hybrid nodes. Targeting remote or relocation DevOps, Cloud, and SRE (AWS) roles.';
+  'DevOps and cloud engineer at SIBA Testing Services. I replaced manual deployments across five portals with AWS CodePipeline and GitHub Actions workflows that include staging, security scans, manual approval, and rollback. I also harden and monitor the production Windows/IIS and S3/CloudFront systems with AWS WAF, CloudWatch, and Systems Manager hybrid nodes.';
 
 export const skills = [
   {
@@ -59,7 +59,7 @@ export const experience = [
   {
     role: 'Software Engineer (DevOps & AWS)',
     org: 'Sukkur IBA Testing Services (STS)',
-    location: 'Sukkur, Pakistan',
+    location: 'Sukkur',
     dates: 'Feb 2025 – Present',
     groups: [
       {
@@ -88,21 +88,48 @@ export const experience = [
       },
     ],
   },
+];
+
+export const stats = [
   {
-    role: 'Data Science Intern',
-    org: 'CODXO',
-    location: 'Remote, India',
-    dates: 'Jul 2024 – Apr 2025',
-    groups: [
-      {
-        title: 'Internship',
-        items: [
-          'Completed a 10-month internship covering core data science and machine learning concepts.',
-          'Worked in a remote, internationally distributed team.',
-        ],
-      },
-    ],
+    value: 5,
+    label: 'AWS CodePipelines',
+    detail: 'Build, staging, security tests, manual approval, production, and rollback.',
   },
+  {
+    value: 107,
+    label: 'Automated unit tests',
+    detail: 'Added across the release work, including payment code.',
+  },
+  {
+    value: 34233,
+    label: 'Admit-card emails',
+    detail: 'MDCAT 2026 emails sent to candidates via AWS SES, with a 94.63% delivery rate.',
+  },
+];
+
+export const areas = [
+  {
+    title: 'CI/CD',
+    text: 'Replaced manual scp and deploy.bat releases with AWS CodePipeline and GitHub Actions using OIDC federation, with no stored AWS keys.',
+  },
+  {
+    title: 'Cloud security',
+    text: 'Rolled out AWS WAF in COUNT-then-BLOCK stages, and added gitleaks, semgrep, Trivy, and OWASP ZAP scans before manual approval.',
+  },
+  {
+    title: 'Monitoring',
+    text: 'Built CloudWatch alarms, IIS log shipping, Synthetics API canaries, SNS alerts, and Systems Manager hybrid nodes.',
+  },
+];
+
+export const pipeline = [
+  { step: '01', title: 'Commit', detail: 'A change is committed in Git and the release path starts.' },
+  { step: '02', title: 'Build', detail: 'CodeBuild and cross-region Windows builds produce the frontend and APIs.' },
+  { step: '03', title: 'Staging', detail: 'The build is deployed to staging before any production change.' },
+  { step: '04', title: 'Security scans', detail: 'gitleaks, semgrep, Trivy, and OWASP ZAP run before manual approval.' },
+  { step: '05', title: 'Manual approval', detail: 'A person approves the release after the scans and staging checks.' },
+  { step: '06', title: 'Production', detail: 'CodeDeploy ships the approved build. HTTP 401 health checks run, and a pre-deploy backup is kept.' },
 ];
 
 export const certifications = [

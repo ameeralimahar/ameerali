@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { pipeline } from '../data/profile';
+---
+
+<Base
+  title="Release pipeline"
+  description="The AWS CodePipeline release flow Ameer Ali built: build, staging, security scans, manual approval, production, and rollback."
+  path="/pipeline/"
+>
+  <p class="kicker">Release engineering</p>
+  <h1>Release flow</h1>
+  <p class="lede lede-tight">
+    Five AWS CodePipelines replaced manual scp and deploy.bat releases. Each path runs build, staging, security tests, manual approval, production, and rollback. GitHub Actions uses OIDC federation, so the workflows do not store AWS keys.
+  </p>
+
+  <ol class="flow">
+    {pipeline.slice(0, 3).map((item) => (
+      <li class={`flow-step flow-${item.step}`} data-pipeline-step>
+        <span class="flow-index">{item.step}</span>
+        <h2>{item.title}</h2>
+        <p>{item.detail}</p>
+      </li>
+    ))}
+    <li class="flow-bridge" aria-hidden="true"><span></span></li>
+    {pipeline.slice(3).map((item) => (
+      <li class={`flow-step flow-${item.step}`} data-pipeline-step>
+        <span class="flow-index">{item.step}</span>
+        <h2>{item.title}</h2>
+        <p>{item.detail}</p>
+      </li>
+    ))}
+    <li class="flow-bridge flow-bridge-end" aria-hidden="true"><span></span></li>
+    <li class="flow-step flow-rollback" data-pipeline-step>
+      <span class="flow-index">Return</span>
+      <h2>Rollback</h2>
+      <p>CodeDeploy hooks keep pre-deploy backups of the last 5 releases, so a previous release can be restored.</p>
+    </li>
+  </ol>
+</Base>

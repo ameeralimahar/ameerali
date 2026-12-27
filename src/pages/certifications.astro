@@ -5,48 +5,42 @@ import { achievements, certifications } from '../data/profile';
 ---
 
 <Base
-  title="Certifications and achievements"
-  description="Certifications, scholarships, and academic achievements for Ameer Ali."
+  title="Credentials"
+  description="Certifications and scholarships for Ameer Ali."
   path="/certifications/"
 >
-  <section class="wrap section" style="border:0;padding-top:2.4rem">
-    <p class="kicker">Credentials</p>
-    <h1>Certifications</h1>
-    <p class="lede">Course certificates from Scrimba, Coursera, and Google. Verify links are included where the credential page is still available.</p>
-    <div class="grid-2">
-      {certifications.map((cert) => (
-        <article class="card reveal">
-          <div class="cert">
-            {cert.image ? (
-              <img src={withBase(cert.image)} alt="" width="56" height="56" />
-            ) : (
-              <div class="placeholder" aria-hidden="true">✓</div>
-            )}
-            <div>
-              <h2>{cert.title}</h2>
-              <p class="muted">{cert.issuer}</p>
-              {cert.url && <a href={cert.url}>Verify credential</a>}
-            </div>
-          </div>
+  <p class="kicker">Learning</p>
+  <h1>Credentials</h1>
+  <p class="lede">Course certificates from Scrimba, Coursera, and Google. Verify links are included where the credential page is still available.</p>
+
+  <div class="cred-grid">
+    {certifications.map((cert) => (
+      <article class="cred reveal">
+        {cert.image ? (
+          <img src={withBase(cert.image)} alt="" width="56" height="56" />
+        ) : (
+          <div class="placeholder" aria-hidden="true">{cert.issuer.slice(0, 2)}</div>
+        )}
+        <div>
+          <h2>{cert.title}</h2>
+          <p class="muted">{cert.issuer}</p>
+          {cert.url && <a href={cert.url}>Verify credential</a>}
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <section class="block">
+    <h2>Scholarships</h2>
+    <div class="plain-grid">
+      {achievements.map((item) => (
+        <article class="plain reveal">
+          <p class="kicker">{item.date}</p>
+          <h3>{item.title}</h3>
+          <p>{item.detail}</p>
+          {item.url && <a href={item.url}>About {item.title}</a>}
         </article>
       ))}
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <p class="kicker">Milestones</p>
-      <h2>Achievements</h2>
-      <div class="grid-2">
-        {achievements.map((item) => (
-          <article class="card reveal">
-            <p class="muted">{item.date}</p>
-            <h3>{item.title}</h3>
-            <p>{item.detail}</p>
-            {item.url && <a href={item.url}>About {item.title}</a>}
-          </article>
-        ))}
-      </div>
     </div>
   </section>
 </Base>

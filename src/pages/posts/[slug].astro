@@ -40,19 +40,19 @@ const article = {
   type="article"
   schema={[crumbs, article]}
 >
-  <article class="wrap section" style="border:0;padding-top:2.4rem">
+  <article>
     <p class="kicker"><a href={withBase('/posts/')}>Writing</a></p>
     <h1>{post.data.title}</h1>
     <p class="muted">{post.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
     <p class="lede">{post.data.description}</p>
     {post.data.cover && (
-      <div class="thumb" style="aspect-ratio:auto;margin:1.2rem 0">
+      <div class="detail-cover">
         <img src={withBase(post.data.cover)} alt={post.data.coverAlt ?? ''} width="1200" height="675" />
       </div>
     )}
     <div class="prose">
       <Content />
     </div>
-    <p style="margin-top:2rem"><a href={withBase('/posts/')}>← All posts</a></p>
+    <p style="margin:2rem 0 3rem"><a href={withBase('/posts/')}>← All posts</a></p>
   </article>
 </Base>

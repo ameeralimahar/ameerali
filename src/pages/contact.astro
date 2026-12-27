@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, withBase } from '../lib/site';
+---
+
+<Base
+  title="Contact"
+  description="Contact Ameer Ali about DevOps, cloud, and SRE roles. Open to remote work and relocation."
+  path="/contact/"
+>
+  <div class="contact-layout">
+    <div>
+      <p class="kicker">Contact</p>
+      <h1>Let’s talk</h1>
+      <p class="lede">
+        If you are hiring for DevOps, Cloud, or SRE, I would be glad to hear from you. I am open to remote work and relocation, and email is the simplest way to start.
+      </p>
+      <a class="email-line" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <div class="page-actions contact-actions">
+        <a class="btn btn-primary" href={`mailto:${SITE.email}`}>Write to me</a>
+        <button class="btn" type="button" data-copy-email={SITE.email}>Copy email</button>
+        <a class="btn" href={SITE.linkedin}>LinkedIn</a>
+        <a class="btn" href={withBase('/resume.pdf')}>Download resume</a>
+      </div>
+      <p class="copy-status" data-copy-status aria-live="polite"></p>
+    </div>
+    <aside class="contact-card">
+      <p class="kicker">Details</p>
+      <dl>
+        <div>
+          <dt>Based in</dt>
+          <dd>{SITE.location}</dd>
+        </div>
+        <div>
+          <dt>Availability</dt>
+          <dd>Open to remote work and relocation</dd>
+        </div>
+        <div>
+          <dt>Current role</dt>
+          <dd>Software Engineer (DevOps & AWS)</dd>
+        </div>
+      </dl>
+    </aside>
+  </div>
+</Base>

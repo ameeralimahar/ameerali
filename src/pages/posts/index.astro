@@ -11,23 +11,21 @@ const posts = (await getCollection('posts')).sort((a, b) => b.data.date.valueOf(
   description="Technical notes by Ameer Ali on HTML platform features and an OpenCV OMR grading pipeline."
   path="/posts/"
 >
-  <section class="wrap section" style="border:0;padding-top:2.4rem">
-    <p class="kicker">Writing</p>
-    <h1>Posts</h1>
-    <p class="lede">Two technical notes, kept from the previous site and edited for clarity.</p>
-    <div class="grid-2">
-      {posts.map((post) => (
-        <a class="card reveal" href={withBase(`/posts/${post.id}/`)}>
-          {post.data.cover && (
-            <div class="thumb">
-              <img src={withBase(post.data.cover)} alt={post.data.coverAlt ?? ''} width="640" height="360" loading="lazy" decoding="async" />
-            </div>
-          )}
-          <p class="muted">{post.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
+  <p class="kicker">Notes</p>
+  <h1>Writing</h1>
+  <p class="lede">Two technical notes on HTML platform features and an OpenCV grading pipeline.</p>
+  <div class="note-list">
+    {posts.map((post) => (
+      <a class="note reveal" href={withBase(`/posts/${post.id}/`)}>
+        {post.data.cover && (
+          <img src={withBase(post.data.cover)} alt="" width="320" height="180" loading="lazy" decoding="async" />
+        )}
+        <div>
+          <p class="kicker">{post.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
           <h2>{post.data.title}</h2>
           <p>{post.data.description}</p>
-        </a>
-      ))}
-    </div>
-  </section>
+        </div>
+      </a>
+    ))}
+  </div>
 </Base>

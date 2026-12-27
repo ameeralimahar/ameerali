@@ -1,0 +1,43 @@
+---
+import { SITE, withBase } from '../lib/site';
+
+const path = Astro.url.pathname;
+const links = [
+  { href: withBase('/'), label: 'About', index: '01', match: 'home' },
+  { href: withBase('/resume/'), label: 'Resume', index: '02', match: withBase('/resume/') },
+  { href: withBase('/projects/'), label: 'Projects', index: '03', match: withBase('/projects/') },
+  { href: withBase('/pipeline/'), label: 'Pipeline', index: '04', match: withBase('/pipeline/') },
+  { href: withBase('/certifications/'), label: 'Credentials', index: '05', match: withBase('/certifications/') },
+  { href: withBase('/posts/'), label: 'Writing', index: '06', match: withBase('/posts/') },
+  { href: withBase('/contact/'), label: 'Contact', index: '07', match: withBase('/contact/') },
+];
+
+function current(match: string) {
+  if (match === 'home') {
+    return path === withBase('/') || path === withBase('') ? 'page' : undefined;
+  }
+  return path.startsWith(match) ? 'page' : undefined;
+}
+---
+
+<nav class="side-nav" id="site-nav" aria-label="Sections">
+  <p class="side-label">Sections</p>
+  <ul>
+    {links.map((link) => (
+      <li>
+        <a href={link.href} aria-current={current(link.match)}>
+          <span>{link.index}</span>
+          {link.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+  <div class="side-extra">
+    <a href={withBase('/resume.pdf')}>Download resume</a>
+    <a href={`mailto:${SITE.email}`}>Email</a>
+    <a href={SITE.github}>GitHub</a>
+    <a href={SITE.linkedin}>LinkedIn</a>
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to light theme">Light</button>
+  </div>
+  <p class="side-foot">{SITE.location}</p>
+</nav>

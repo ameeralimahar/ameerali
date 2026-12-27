@@ -21,10 +21,13 @@ ${summary}
 
 ## Pages
 
-- [Home](${absoluteUrl('/')}): experience, skills, selected projects, contact
+- [About](${absoluteUrl('/')}): summary, release numbers, and areas of work
+- [Resume](${absoluteUrl('/resume/')}): experience, education, and skills
 - [Projects](${absoluteUrl('/projects/')}): ${projects.length} project write-ups
+- [Pipeline](${absoluteUrl('/pipeline/')}): the CodePipeline release flow
 - [Writing](${absoluteUrl('/posts/')}): ${posts.length} posts
-- [Certifications](${absoluteUrl('/certifications/')}): certificates and scholarships
+- [Credentials](${absoluteUrl('/certifications/')}): certificates and scholarships
+- [Contact](${absoluteUrl('/contact/')}): email and profile links
 - [Full summary](${absoluteUrl('/llms-full.txt')})
 
 ## Selected projects
